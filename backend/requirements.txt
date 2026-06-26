@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+httpx
+python-dotenv
+openai
+dnspython
+pydantic
+python-multipart
+aiofiles
