@@ -201,12 +201,6 @@ function ScanForm({ onScanStart, onScanComplete, onScanError, onClearError }) {
         INITIATE SCAN
       </button>
 
-      <div className="space-y-2 font-mono text-xs uppercase tracking-[0.25em] text-[#666666]">
-        <div># DEMO MODE</div>
-        <p className="max-w-2xl normal-case tracking-normal">
-          Use <span className="text-[#00ff88]">demo.reconai.io</span> to render a portfolio-ready mock report without hitting the backend.
-        </p>
-      </div>
     </form>
   );
 }
