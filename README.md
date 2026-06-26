@@ -81,6 +81,12 @@ npm run dev
 
 The frontend proxies `/api` requests to `http://localhost:8000`.
 
+Create `frontend/.env` for production or staging builds:
+
+```text
+VITE_API_URL=https://your-backend.onrender.com
+```
+
 ## API Docs
 
 ### `GET /api/health`
@@ -106,6 +112,31 @@ curl -X POST http://localhost:8000/api/scan \
 ```
 
 The response matches the `ScanReport` schema and includes recon data, AI findings, risk score, summary, and timestamp.
+
+## Deployment
+
+### Backend on Render
+
+1. Import the repo into Render as a new Web Service.
+2. Use the `render.yaml` blueprint or set `rootDir` to `backend`.
+3. Build command: `pip install -r requirements.txt`
+4. Start command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
+5. Set `OPENAI_API_KEY` in Render environment variables.
+6. The health check path is `/api/health`.
+
+### Frontend on Vercel
+
+1. Import the repo into Vercel as a new project.
+2. Set the project root directory to `frontend`.
+3. Build command: `npm run build`
+4. Output directory: `dist`
+5. Set `VITE_API_URL` to your Render backend URL.
+6. Deploy to get a public frontend URL.
+
+### Notes
+
+- GitHub alone cannot run the FastAPI backend.
+- The frontend can still show the demo report with `demo.reconai.io` even before the backend is live.
 
 ## Screenshots
 

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 
 const DEMO_DOMAIN = "demo.reconai.io";
+const API_BASE_URL = (import.meta.env.VITE_API_URL || "").trim().replace(/\/$/, "");
 
 function sleep(ms) {
   return new Promise((resolve) => {
@@ -154,7 +155,7 @@ function ScanForm({ onScanStart, onScanComplete, onScanError, onClearError }) {
     }
 
     try {
-      const response = await fetch("/api/scan", {
+      const response = await fetch(`${API_BASE_URL}/api/scan`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
